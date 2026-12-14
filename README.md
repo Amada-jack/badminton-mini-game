@@ -10,6 +10,14 @@ Requires Python 3.9+ with Tkinter. No pip packages are required. On Linux, Tkint
 python game.py
 ```
 
+### If the game window does not open
+
+Run `python -m tkinter` in the same terminal. A small demo window confirms
+that Tkinter works with that Python installation. If Python reports that
+`tkinter` is missing, install Tk support for that interpreter and try again.
+If you are connected to a machine without a graphical desktop, run the game
+in a desktop session. The unit tests below can run without a display.
+
 ## Controls
 
 - Left/right arrows or A/D: move the racket
