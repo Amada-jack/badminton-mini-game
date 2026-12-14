@@ -16,7 +16,7 @@ python game.py
 - Space: pause/resume
 - R: restart
 
-Each successful return earns one point and gradually increases the rebound speed. Three missed returns end the game.
+Each successful return earns one point and gradually increases the rebound speed. Three missed returns end the game. The **BEST** counter shows your highest rally score since opening the game. It survives a restart with R and resets when you close the window.
 
 ## Testing
 

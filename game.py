@@ -14,6 +14,11 @@ class Game:
     vy: float = 2
     score: int = 0
     lives: int = 3
+    best_score: int = 0
+
+    def restart(self):
+        """Start a new rally while keeping this session's best score."""
+        return Game(best_score=self.best_score)
 
     def move(self, direction):
         self.paddle = max(PADDLE_WIDTH / 2, min(WIDTH-PADDLE_WIDTH / 2, self.paddle+direction*7))
@@ -38,6 +43,7 @@ class Game:
             self.vy = abs(self.vy)
         if self.vy > 0 and old_y <= PADDLE_Y-9 <= self.y and abs(self.x-self.paddle) <= PADDLE_WIDTH/2+9:
             self.score += 1
+            self.best_score = max(self.best_score, self.score)
             self.y = PADDLE_Y-9
             self.vy = -min(8.5, 5.5+self.score*.17)
             self.vx = (self.x-self.paddle)/13
@@ -64,7 +70,7 @@ def main():
         if key == 'space' and key not in keys:
             paused = not paused
         if key == 'r' and key not in keys:
-            game = Game()
+            game = game.restart()
             paused = False
         keys.add(key)
 
@@ -79,7 +85,7 @@ def main():
         canvas.delete('all')
         canvas.create_rectangle(20, 48, WIDTH-20, HEIGHT-28, outline='#a4c9b9', width=2)
         canvas.create_line(20, 220, WIDTH-20, 220, fill='#a4c9b9', dash=(5,5))
-        canvas.create_text(18, 20, anchor='w', text=f'RALLY  {game.score}     LIVES  {game.lives}', fill='white', font=('Arial',15,'bold'))
+        canvas.create_text(18, 20, anchor='w', text=f'RALLY  {game.score}     BEST  {game.best_score}     LIVES  {game.lives}', fill='white', font=('Arial',15,'bold'))
         canvas.create_text(WIDTH-18, 20, anchor='e', text='Arrows / A D   |   Space   |   R', fill='white')
         p = game.paddle
         canvas.create_rectangle(p-50, PADDLE_Y, p+50, PADDLE_Y+12, fill='#f3c86c', outline='')

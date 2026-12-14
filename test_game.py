@@ -37,5 +37,21 @@ class GameTests(unittest.TestCase):
         g.step()
         self.assertGreater(g.vx,0)
 
+    def test_best_score_rises_with_a_new_record(self):
+        game = Game(y=PADDLE_Y-10, vx=0, vy=3, score=2, best_score=2)
+        game.step()
+        self.assertEqual(game.best_score, 3)
+
+    def test_lower_score_does_not_replace_record(self):
+        game = Game(y=PADDLE_Y-10, vx=0, vy=3, best_score=5)
+        game.step()
+        self.assertEqual(game.score, 1)
+        self.assertEqual(game.best_score, 5)
+
+    def test_restart_keeps_record_and_resets_rally(self):
+        game = Game(score=3, lives=0, best_score=5)
+        restarted = game.restart()
+        self.assertEqual(restarted, Game(best_score=5))
+
 if __name__ == '__main__':
     unittest.main()
